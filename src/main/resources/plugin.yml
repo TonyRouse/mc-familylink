@@ -1,0 +1,75 @@
+name: FamilyLink
+version: ${project.version}
+main: com.familylink.FamilyLink
+api-version: '1.21'
+author: SteadfastSMP
+description: Real parental controls for Minecraft - teleport your kids, track location, SOS alerts
+website: https://github.com/steadfastsmp/FamilyLink
+
+commands:
+  family:
+    description: Manage your family group
+    usage: /family <invite|accept|deny|leave|kick|list|home|sethome|locate|deathspawn|proximity|chat>
+    aliases: [fam]
+    permission: familylink.use
+
+  tpkid:
+    description: Teleport your children
+    usage: /tpkid <child|all|goto child>
+    aliases: [tpk, tpchild]
+    permission: familylink.parent
+
+  sos:
+    description: Send emergency alert to your parent
+    usage: /sos
+    permission: familylink.sos
+
+  fc:
+    description: Family chat
+    usage: /fc <message>
+    aliases: [familychat]
+    permission: familylink.chat
+
+permissions:
+  familylink.*:
+    description: All FamilyLink permissions
+    default: op
+    children:
+      familylink.use: true
+      familylink.parent: true
+      familylink.child: true
+      familylink.sos: true
+      familylink.chat: true
+      familylink.admin: true
+
+  familylink.use:
+    description: Use basic family commands
+    default: true
+
+  familylink.parent:
+    description: Parent-level controls (tpkid, locate, deathspawn)
+    default: false
+
+  familylink.child:
+    description: Can be added to a family
+    default: true
+
+  familylink.sos:
+    description: Use /sos command
+    default: true
+
+  familylink.chat:
+    description: Use family chat
+    default: true
+
+  familylink.admin:
+    description: Admin commands (setparent, reload)
+    default: op
+
+  familylink.admin.setparent:
+    description: Grant parent status to players
+    default: op
+
+  familylink.bypass.cooldown:
+    description: Bypass teleport cooldowns
+    default: op

@@ -1,0 +1,157 @@
+# FamilyLink Configuration
+# Real parental controls for Minecraft
+
+# Database settings
+database:
+  # sqlite or mysql
+  type: sqlite
+  # MySQL settings (only used if type is mysql)
+  mysql:
+    host: localhost
+    port: 3306
+    database: familylink
+    username: root
+    password: ""
+
+# Teleportation settings
+teleport:
+  # Seconds between /tpkid uses (0 to disable)
+  cooldown: 30
+  # Allow teleporting children across worlds
+  cross-world: true
+  # Prevent teleportation during combat
+  combat-check: true
+  # Seconds before teleport executes (0 = instant)
+  warmup: 0
+
+# SOS panic button settings
+sos:
+  # Seconds between /sos uses
+  cooldown: 60
+  # Sound played to parent (use Bukkit Sound enum names)
+  sound: BLOCK_NOTE_BLOCK_PLING
+  # Pitch of the sound (0.5 - 2.0)
+  sound-pitch: 2.0
+
+# Death respawn settings
+death-respawn:
+  # Default radius around parent for respawn
+  default-radius: 10
+  # Maximum allowed radius
+  max-radius: 50
+  # Attempts to find a safe spawn location
+  safe-location-attempts: 10
+
+# Proximity alert settings
+proximity:
+  # Default distance before alerting parent
+  default-distance: 1000
+  # Seconds between proximity checks
+  check-interval: 60
+
+# Family settings
+family:
+  # Maximum children per parent
+  max-children: 10
+  # Seconds before invite expires
+  invite-expiry: 300
+
+# Notification settings
+notifications:
+  # Notify parent when child joins/leaves
+  login-logout: true
+  # Notify parent when child dies
+  death: true
+  # Make death location clickable to teleport
+  death-clickable: true
+
+# Messages - supports MiniMessage format
+# Available placeholders vary by message:
+#   %player% - player name
+#   %child% - child name
+#   %parent% - parent name
+#   %location% - coordinates
+#   %world% - world name
+#   %distance% - distance in blocks
+#   %cause% - death cause
+messages:
+  prefix: "<gray>[<aqua>Family</aqua>]</gray> "
+
+  # General messages
+  no-permission: "<red>You don't have permission to do that.</red>"
+  player-not-found: "<red>Player not found.</red>"
+  not-a-parent: "<red>You need parent permissions to do that. Ask an admin!</red>"
+  not-in-family: "<red>You're not in a family.</red>"
+
+  # Invite messages
+  invite-sent: "<green>Invitation sent to %player%!</green>"
+  invite-received: "<yellow>%parent% wants to add you to their family!</yellow>\n<gray>Type <white>/family accept</white> or <white>/family deny</white></gray>"
+  invite-accepted: "<green>%child% has joined your family!</green>"
+  invite-accepted-child: "<green>You've joined %parent%'s family!</green>"
+  invite-denied: "<yellow>%child% declined your invitation.</yellow>"
+  invite-denied-child: "<yellow>You declined the invitation.</yellow>"
+  invite-expired: "<red>The invitation has expired.</red>"
+  already-in-family: "<red>%player% is already in a family.</red>"
+  already-invited: "<red>You already have a pending invite from this player.</red>"
+  no-pending-invite: "<red>You don't have any pending invitations.</red>"
+
+  # Family management
+  family-left: "<yellow>%child% has left your family.</yellow>"
+  family-left-child: "<yellow>You've left the family.</yellow>"
+  family-kicked: "<yellow>You've been removed from the family.</yellow>"
+  child-kicked: "<green>%child% has been removed from your family.</green>"
+  child-not-yours: "<red>%player% is not in your family.</red>"
+
+  # Teleport messages
+  teleported-child: "<green>Teleported %child% to you.</green>"
+  teleported-to-child: "<green>Teleported to %child%.</green>"
+  teleported-all: "<green>Teleported all children to you.</green>"
+  teleported-by-parent: "<yellow>Your parent teleported you!</yellow>"
+  child-offline: "<red>%child% is not online.</red>"
+  no-children-online: "<red>None of your children are online.</red>"
+  teleport-cooldown: "<red>Please wait before teleporting again.</red>"
+
+  # SOS messages
+  sos-sent: "<green>Help request sent to your parent!</green>"
+  sos-alert: "<red><bold>SOS!</bold></red> <yellow>%child% needs help!</yellow> <gray>(%location% in %world%)</gray>"
+  sos-click: "<click:run_command:'/tpkid goto %child%'><green><bold>[CLICK TO RESCUE]</bold></green></click>"
+  sos-parent-offline: "<red>Your parent is not online right now.</red>"
+  sos-cooldown: "<red>Please wait before using /sos again.</red>"
+
+  # Death messages
+  child-died: "<red>%child% died!</red> <gray>%cause% at %location% (%world%)</gray>"
+  child-died-click: "<click:run_command:'/tpkid goto %child%'><yellow>[Click to go to death location]</yellow></click>"
+  respawned-near-parent: "<green>You respawned near your parent.</green>"
+  child-respawned-near: "<green>%child% respawned near you.</green>"
+
+  # Location messages
+  locate-child: "<green>%child% is at %location% (%world%)</green>\n<gray>Distance: %distance% blocks</gray>"
+
+  # Family home messages
+  home-set: "<green>Family home set!</green>"
+  home-teleported: "<green>Teleported to family home.</green>"
+  home-teleported-child: "<green>Teleported %child% to family home.</green>"
+  home-not-set: "<red>No family home has been set yet.</red>"
+
+  # Proximity messages
+  proximity-enabled: "<green>Proximity alerts enabled for %child% (%distance% blocks).</green>"
+  proximity-disabled: "<yellow>Proximity alerts disabled for %child%.</yellow>"
+  proximity-alert: "<yellow>%child% is %distance% blocks from home!</yellow>"
+
+  # Death respawn messages
+  deathspawn-enabled: "<green>Death respawn enabled for %child% (radius: %distance% blocks).</green>"
+  deathspawn-disabled: "<yellow>Death respawn disabled for %child%.</yellow>"
+
+  # Family chat
+  chat-format: "<gray>[<aqua>Family</aqua>]</gray> <white>%player%:</white> <gray>%message%</gray>"
+
+  # Login/logout
+  child-joined: "<green>%child% has joined the server.</green>"
+  child-left-server: "<yellow>%child% has left the server.</yellow>"
+
+  # List
+  family-list-header: "<green>Your Family:</green>"
+  family-list-child: "<gray>- %child% %status%</gray>"
+  family-list-online: "<green>(online)</green>"
+  family-list-offline: "<red>(offline)</red>"
+  family-list-empty: "<gray>No children in your family yet.</gray>"
